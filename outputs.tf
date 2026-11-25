@@ -1,4 +1,9 @@
-output "resourceName" {
-  description = "contains all $resourceName config"
-  value       = azurerm_resource_name.resource_name
+output "grafana" {
+  description = "managed grafana instance"
+  value       = azurerm_dashboard_grafana.this
+}
+
+output "managed_private_endpoints" {
+  description = "managed private endpoints"
+  value       = azurerm_dashboard_grafana_managed_private_endpoint.this
 }
