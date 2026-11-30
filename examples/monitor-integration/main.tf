@@ -20,7 +20,7 @@ module "rg" {
 data "azurerm_client_config" "current" {}
 
 resource "azurerm_monitor_workspace" "this" {
-  name                = "amw-demo-dev"
+  name                = "amw-mi-demo-dev"
   resource_group_name = module.rg.groups.demo.name
   location            = module.rg.groups.demo.location
 }
@@ -30,7 +30,7 @@ module "grafana" {
   version = "~> 1.0"
 
   grafana = {
-    name                  = "amg-demo-dev"
+    name                  = "amg-mi-demo-dev"
     resource_group_name   = module.rg.groups.demo.name
     location              = module.rg.groups.demo.location
     grafana_major_version = "12"

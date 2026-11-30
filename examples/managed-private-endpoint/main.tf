@@ -18,7 +18,7 @@ module "rg" {
 }
 
 resource "azurerm_monitor_workspace" "this" {
-  name                          = "amw-demo-dev"
+  name                          = "amw-mpe-demo-dev"
   resource_group_name           = module.rg.groups.demo.name
   location                      = module.rg.groups.demo.location
   public_network_access_enabled = false
@@ -29,7 +29,7 @@ module "grafana" {
   version = "~> 1.0"
 
   grafana = {
-    name                  = "amg-demo-dev"
+    name                  = "amg-mpe-demo-dev"
     resource_group_name   = module.rg.groups.demo.name
     location              = module.rg.groups.demo.location
     grafana_major_version = "12"
