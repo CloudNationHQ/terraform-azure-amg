@@ -60,7 +60,7 @@ resource "azurerm_dashboard_grafana_managed_private_endpoint" "this" {
   for_each = var.grafana.managed_private_endpoints
 
   name = coalesce(
-    each.value.name, "mpe-${each.key}"
+    each.value.name, each.key
   )
 
   location = coalesce(
@@ -68,7 +68,7 @@ resource "azurerm_dashboard_grafana_managed_private_endpoint" "this" {
   )
 
   tags = coalesce(
-    each.value.tags, var.tags
+    each.value.tags, var.grafana.tags, var.tags
   )
 
   grafana_id                   = azurerm_dashboard_grafana.this.id
