@@ -58,11 +58,6 @@ variable "grafana" {
   }
 
   validation {
-    condition     = var.grafana.sku == null || var.grafana.sku == "Standard"
-    error_message = "sku must be Standard."
-  }
-
-  validation {
     condition     = var.grafana.sku_size == null || contains(["X1", "X2"], var.grafana.sku_size)
     error_message = "sku_size must be X1 or X2."
   }
