@@ -47,8 +47,9 @@ module "grafana" {
     managed_private_endpoints = {
       prometheus = {
         private_link_resource_id = azurerm_monitor_workspace.this.id
-        group_ids                = ["prometheusMetrics"]
-        request_message          = "grafana to prometheus"
+        group_ids                    = ["prometheusMetrics"]
+        private_link_resource_region = module.rg.groups.demo.location
+        request_message              = "grafana to prometheus"
       }
     }
   }
